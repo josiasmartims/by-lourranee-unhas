@@ -499,7 +499,7 @@
     <div class="sec-head">
       <span class="step">2</span>
       <h2>Escolha o dia</h2>
-      <p>Agenda aberta para os próximos 30 dias — deslize para ver mais</p>
+      <p>Agenda aberta para esta semana — deslize para ver os dias</p>
     </div>
     <div class="days" id="dayList" role="group" aria-label="Escolha o dia"></div>
     <div class="day-admin">
@@ -654,7 +654,7 @@
   function saveData(){
     try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){}
   }
-  /* Drop blocks for days that already passed — the 30-day window rolls on its own. */
+  /* Drop blocks for days that already passed — the 7-day window rolls on its own. */
   (function prunePastBlocks(){
     var now = new Date();
     var todayKey = now.getFullYear() + "-" +
@@ -786,10 +786,10 @@
     });
   }
 
-  /* ----- Days: rolling 30 days from today (today + 29), scrolling sideways ----- */
+  /* ----- Days: rolling 7 days from today (today + 6), scrolling sideways ----- */
   var today = new Date(); today.setHours(0,0,0,0);
   var days = [];
-  for (var d = 0; d < 30; d++){
+  for (var d = 0; d < 7; d++){
     var dt0 = new Date(today); dt0.setDate(today.getDate() + d);
     days.push(dt0);
   }
